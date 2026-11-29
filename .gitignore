@@ -1,0 +1,15 @@
+# Arquivos locais do Vagrant
+.vagrant/
+
+# Chave SSH privada
+provision/ansible_ed25519
+
+# Diretorio temporario de analise
+sonar-analysis/
+
+# Arquivos temporarios do SonarScanner
+.scannerwork/
+
+# Variaveis de ambiente
+.env
+.env.*
