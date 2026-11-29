@@ -1,0 +1,19 @@
+---
+- name: Configurar maquina gerenciada
+  hosts: servidores
+  become: yes
+
+  tasks:
+    - name: Criar diretorio do laboratorio
+      file:
+        path: /opt/laboratorio-devops
+        state: directory
+        mode: '0755'
+
+    - name: Criar arquivo de identificacao
+      copy:
+        dest: /opt/laboratorio-devops/README.txt
+        content: |
+          Laboratorio DevOps
+          Maquina configurada pelo Ansible.
+          Sistema operacional: Rocky Linux 9.
