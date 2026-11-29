@@ -17,3 +17,9 @@
           Laboratorio DevOps
           Maquina configurada pelo Ansible.
           Sistema operacional: Rocky Linux 9.
+
+    - name: Garantir que o servico SSH esteja ativo
+      service:
+        name: sshd
+        state: started
+        enabled: yes
