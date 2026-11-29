@@ -1,18 +1,24 @@
 Vagrant.configure("2") do |config|
+
   config.vm.box = "generic/rocky9"
   config.vm.define "control-node" do |control|
 
     control.vm.hostname = "control-node"
     control.vm.network "private_network", ip: "192.168.56.10"
+    control.vm.network "forwarded_port", guest: 9000, host: 19000, host_ip: "127.0.0.1"
+    control.vm.network "forwarded_port", guest: 8080, host: 18080, host_ip: "127.0.0.1"
 
     control.vm.provider "virtualbox" do |vb|
       vb.name = "DevOps-Control-Node"
-      vb.memory = 1024
+      vb.memory = 5120
       vb.cpus = 2
     end
 
     control.vm.provision "file", source: "provision/ansible_ed25519", destination: "/tmp/ansible_ed25519"
-    control.vm.provision "shell", path: "provision/control.sh"
+    control.vm.provision "shell", name: "control", path: "provision/control.sh"
+    control.vm.provision "shell", name: "sonarqube", path: "provision/sonarqube.sh"
+    control.vm.provision "shell", name: "sonarscanner", path: "provision/sonarscanner.sh"
+    control.vm.provision "shell", name: "jenkins", path: "provision/jenkins.sh"
 
   end
 
@@ -28,7 +34,7 @@ Vagrant.configure("2") do |config|
     end
 
     app.vm.provision "file", source: "provision/ansible_ed25519.pub", destination: "/tmp/ansible_ed25519.pub"
-    app.vm.provision "shell", path: "provision/app.sh"
+    app.vm.provision "shell", name: "app", path: "provision/app.sh"
 
   end
 

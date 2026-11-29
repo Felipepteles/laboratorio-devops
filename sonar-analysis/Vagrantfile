@@ -1,0 +1,37 @@
+Vagrant.configure("2") do |config|
+  config.vm.box = "generic/rocky9"
+  config.vm.define "control-node" do |control|
+
+    control.vm.hostname = "control-node"
+    control.vm.network "private_network", ip: "192.168.56.10"
+
+    control.vm.provider "virtualbox" do |vb|
+      vb.name = "DevOps-Control-Node"
+      vb.memory = 4096
+      vb.cpus = 2
+    end
+
+    control.vm.provision "file", source: "provision/ansible_ed25519", destination: "/tmp/ansible_ed25519"
+    control.vm.provision "shell", path: "provision/control.sh"
+    control.vm.provision "shell", path: "provision/sonarqube.sh"
+    control.vm.provision "shell", path: "provision/sonarscanner.sh"
+
+  end
+
+  config.vm.define "app01" do |app|
+
+    app.vm.hostname = "app01"
+    app.vm.network "private_network", ip: "192.168.56.11"
+
+    app.vm.provider "virtualbox" do |vb|
+      vb.name = "DevOps-App01"
+      vb.memory = 1024
+      vb.cpus = 2
+    end
+
+    app.vm.provision "file", source: "provision/ansible_ed25519.pub", destination: "/tmp/ansible_ed25519.pub"
+    app.vm.provision "shell", path: "provision/app.sh"
+
+  end
+
+end
